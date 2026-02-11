@@ -1,0 +1,74 @@
+
+
+    <div id="mobileSearchOverlay" class="mobile-search-overlay md:hidden"><div class="search-input-wrapper flex items-center gap-3"><div class="flex-1 flex items-center gap-3 bg-gray-100 rounded-2xl px-4 py-3 focus-within:ring-2 focus-within:ring-teal-300 focus-within:bg-white border border-transparent focus-within:border-teal-200 transition-all"><svg class="w-5 h-5 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg><input id="mobileSearchInput" type="text" placeholder="Search..." class="bg-transparent border-none text-sm text-gray-700 placeholder-gray-400 w-full focus:outline-none"><button onclick="clearMobileSearch()" class="hidden" id="mobileSearchClear"><svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button></div><button onclick="toggleMobileSearch()" class="p-2.5 rounded-xl hover:bg-gray-100 transition text-gray-500 flex-shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button></div></div>
+
+    <main class="p-4 sm:p-6 lg:p-8">
+      <div class="mb-6"><h3 class="text-xl font-bold text-gray-800">Settings</h3><p class="text-sm text-gray-400">Manage clinic preferences and configuration</p></div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+        <!-- Left Column -->
+        <div class="xl:col-span-2 space-y-6">
+          <!-- Clinic Information -->
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="px-5 sm:px-6 py-4 border-b border-gray-100 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500 to-teal-600 flex items-center justify-center"><svg class="w-4.5 h-4.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg></div>
+              <h3 class="text-base font-bold text-gray-800">Clinic Information</h3>
+            </div>
+            <div class="p-5 sm:p-6 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div><label class="block text-sm font-medium text-gray-700 mb-1">Clinic Name</label><input type="text" value="DentaCare Dental Clinic" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 transition"></div>
+                <div><label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label><input type="tel" value="(555) 100-2000" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 transition"></div>
+              </div>
+              <div><label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label><input type="email" value="info@dentacare.com" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 transition"></div>
+              <div><label class="block text-sm font-medium text-gray-700 mb-1">Address</label><textarea rows="2" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 transition resize-none">123 Healthcare Blvd, Suite 200, Medical City, MC 10001</textarea></div>
+              <div class="flex justify-end"><button class="bg-gradient-to-r from-teal-500 to-teal-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-lg shadow-teal-200 hover:shadow-xl transition">Save Changes</button></div>
+            </div>
+          </div>
+
+          <!-- Working Hours -->
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="px-5 sm:px-6 py-4 border-b border-gray-100 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center"><svg class="w-4.5 h-4.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+              <h3 class="text-base font-bold text-gray-800">Working Hours</h3>
+            </div>
+            <div class="divide-y divide-gray-50">
+              <div class="px-5 sm:px-6 py-3.5 flex items-center justify-between"><span class="text-sm font-medium text-gray-800 w-24">Monday</span><div class="flex items-center gap-2"><input type="time" value="09:00" class="border border-gray-200 rounded-lg px-3 py-1.5 text-sm text-gray-700"><span class="text-gray-400 text-sm">to</span><input type="time" value="17:00" class="border border-gray-200 rounded-lg px-3 py-1.5 text-sm text-gray-700"></div><div class="w-10 h-5 bg-teal-500 rounded-full relative cursor-pointer"><div class="w-4 h-4 bg-white rounded-full absolute right-0.5 top-0.5 shadow"></div></div></div>
+              <div class="px-5 sm:px-6 py-3.5 flex items-center justify-between"><span class="text-sm font-medium text-gray-800 w-24">Tuesday</span><div class="flex items-center gap-2"><input type="time" value="09:00" class="border border-gray-200 rounded-lg px-3 py-1.5 text-sm text-gray-700"><span class="text-gray-400 text-sm">to</span><input type="time" value="17:00" class="border border-gray-200 rounded-lg px-3 py-1.5 text-sm text-gray-700"></div><div class="w-10 h-5 bg-teal-500 rounded-full relative cursor-pointer"><div class="w-4 h-4 bg-white rounded-full absolute right-0.5 top-0.5 shadow"></div></div></div>
+              <div class="px-5 sm:px-6 py-3.5 flex items-center justify-between"><span class="text-sm font-medium text-gray-800 w-24">Wednesday</span><div class="flex items-center gap-2"><input type="time" value="09:00" class="border border-gray-200 rounded-lg px-3 py-1.5 text-sm text-gray-700"><span class="text-gray-400 text-sm">to</span><input type="time" value="17:00" class="border border-gray-200 rounded-lg px-3 py-1.5 text-sm text-gray-700"></div><div class="w-10 h-5 bg-teal-500 rounded-full relative cursor-pointer"><div class="w-4 h-4 bg-white rounded-full absolute right-0.5 top-0.5 shadow"></div></div></div>
+              <div class="px-5 sm:px-6 py-3.5 flex items-center justify-between"><span class="text-sm font-medium text-gray-800 w-24">Thursday</span><div class="flex items-center gap-2"><input type="time" value="09:00" class="border border-gray-200 rounded-lg px-3 py-1.5 text-sm text-gray-700"><span class="text-gray-400 text-sm">to</span><input type="time" value="17:00" class="border border-gray-200 rounded-lg px-3 py-1.5 text-sm text-gray-700"></div><div class="w-10 h-5 bg-teal-500 rounded-full relative cursor-pointer"><div class="w-4 h-4 bg-white rounded-full absolute right-0.5 top-0.5 shadow"></div></div></div>
+              <div class="px-5 sm:px-6 py-3.5 flex items-center justify-between"><span class="text-sm font-medium text-gray-800 w-24">Friday</span><div class="flex items-center gap-2"><input type="time" value="09:00" class="border border-gray-200 rounded-lg px-3 py-1.5 text-sm text-gray-700"><span class="text-gray-400 text-sm">to</span><input type="time" value="15:00" class="border border-gray-200 rounded-lg px-3 py-1.5 text-sm text-gray-700"></div><div class="w-10 h-5 bg-teal-500 rounded-full relative cursor-pointer"><div class="w-4 h-4 bg-white rounded-full absolute right-0.5 top-0.5 shadow"></div></div></div>
+              <div class="px-5 sm:px-6 py-3.5 flex items-center justify-between"><span class="text-sm font-medium text-gray-800 w-24">Saturday</span><div class="flex items-center gap-2"><input type="time" value="10:00" class="border border-gray-200 rounded-lg px-3 py-1.5 text-sm text-gray-700"><span class="text-gray-400 text-sm">to</span><input type="time" value="14:00" class="border border-gray-200 rounded-lg px-3 py-1.5 text-sm text-gray-700"></div><div class="w-10 h-5 bg-teal-500 rounded-full relative cursor-pointer"><div class="w-4 h-4 bg-white rounded-full absolute right-0.5 top-0.5 shadow"></div></div></div>
+              <div class="px-5 sm:px-6 py-3.5 flex items-center justify-between"><span class="text-sm font-medium text-gray-400 w-24">Sunday</span><div class="flex items-center gap-2"><input type="time" value="00:00" class="border border-gray-200 rounded-lg px-3 py-1.5 text-sm text-gray-400" disabled><span class="text-gray-300 text-sm">to</span><input type="time" value="00:00" class="border border-gray-200 rounded-lg px-3 py-1.5 text-sm text-gray-400" disabled></div><div class="w-10 h-5 bg-gray-300 rounded-full relative cursor-pointer"><div class="w-4 h-4 bg-white rounded-full absolute left-0.5 top-0.5 shadow"></div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="space-y-6">
+          <!-- Notifications -->
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="px-5 sm:px-6 py-4 border-b border-gray-100 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center"><svg class="w-4.5 h-4.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg></div>
+              <h3 class="text-base font-bold text-gray-800">Notifications</h3>
+            </div>
+            <div class="divide-y divide-gray-50">
+              <div class="px-5 sm:px-6 py-3.5 flex items-center justify-between"><div><p class="text-sm font-medium text-gray-800">Email Notifications</p><p class="text-xs text-gray-400">Receive email alerts</p></div><div class="w-10 h-5 bg-teal-500 rounded-full relative cursor-pointer"><div class="w-4 h-4 bg-white rounded-full absolute right-0.5 top-0.5 shadow"></div></div></div>
+              <div class="px-5 sm:px-6 py-3.5 flex items-center justify-between"><div><p class="text-sm font-medium text-gray-800">SMS Reminders</p><p class="text-xs text-gray-400">Patient appointment reminders</p></div><div class="w-10 h-5 bg-teal-500 rounded-full relative cursor-pointer"><div class="w-4 h-4 bg-white rounded-full absolute right-0.5 top-0.5 shadow"></div></div></div>
+              <div class="px-5 sm:px-6 py-3.5 flex items-center justify-between"><div><p class="text-sm font-medium text-gray-800">Payment Alerts</p><p class="text-xs text-gray-400">Overdue payment notifications</p></div><div class="w-10 h-5 bg-teal-500 rounded-full relative cursor-pointer"><div class="w-4 h-4 bg-white rounded-full absolute right-0.5 top-0.5 shadow"></div></div></div>
+              <div class="px-5 sm:px-6 py-3.5 flex items-center justify-between"><div><p class="text-sm font-medium text-gray-800">Marketing Emails</p><p class="text-xs text-gray-400">Promotional campaigns</p></div><div class="w-10 h-5 bg-gray-300 rounded-full relative cursor-pointer"><div class="w-4 h-4 bg-white rounded-full absolute left-0.5 top-0.5 shadow"></div></div></div>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="px-5 sm:px-6 py-4 border-b border-gray-100"><h3 class="text-base font-bold text-gray-800">Quick Actions</h3></div>
+            <div class="p-5 sm:p-6 space-y-3">
+              <button class="w-full flex items-center gap-3 px-4 py-3 rounded-xl border border-gray-200 hover:bg-gray-50 transition text-left"><svg class="w-5 h-5 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg><div><p class="text-sm font-medium text-gray-800">Export Data</p><p class="text-xs text-gray-400">Download all records as CSV</p></div></button>
+              <button class="w-full flex items-center gap-3 px-4 py-3 rounded-xl border border-gray-200 hover:bg-gray-50 transition text-left"><svg class="w-5 h-5 text-purple-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg><div><p class="text-sm font-medium text-gray-800">Backup Database</p><p class="text-xs text-gray-400">Create a system backup</p></div></button>
+              <button class="w-full flex items-center gap-3 px-4 py-3 rounded-xl border border-red-200 hover:bg-red-50 transition text-left"><svg class="w-5 h-5 text-red-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg><div><p class="text-sm font-medium text-red-600">Clear Cache</p><p class="text-xs text-gray-400">Reset temporary data</p></div></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>

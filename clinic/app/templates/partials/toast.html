@@ -1,0 +1,536 @@
+
+
+    <style>
+        /* ========== CSS VARIABLES ========== */
+        :root {
+            --notif-max-width: 420px;
+            --notif-min-width: 300px;
+            --notif-padding: 16px 20px;
+            --notif-gap: 12px;
+            --notif-radius: 12px;
+            --notif-font-size: 15px;
+            --notif-icon-size: 22px;
+            --notif-top: 20px;
+            --notif-right: 20px;
+            --notif-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+        }
+
+        /* ========================================
+           NOTIFICATION CONTAINER
+        ========================================== */
+        #notification-container {
+            position: fixed;
+            top: var(--notif-top);
+            right: var(--notif-right);
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            gap: var(--notif-gap);
+            max-width: var(--notif-max-width);
+            width: calc(100% - 40px);
+            pointer-events: none;
+        }
+
+        /* ========================================
+           NOTIFICATION CARD
+        ========================================== */
+        .notification {
+            pointer-events: all;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: var(--notif-padding);
+            border-radius: var(--notif-radius);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: var(--notif-font-size);
+            font-weight: 500;
+            line-height: 1.5;
+            color: #fff;
+            box-shadow: var(--notif-shadow);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            animation: slideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            word-break: break-word;
+        }
+
+        /* === Dismiss animation === */
+        .notification.hide {
+            opacity: 0;
+            transform: translateX(120%);
+        }
+
+        /* ========================================
+           NOTIFICATION TYPES — Glassmorphism
+        ========================================== */
+        .notification.success {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.92), rgba(5, 150, 105, 0.95));
+            border-left: 5px solid #34d399;
+        }
+
+        .notification.error {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.92), rgba(220, 38, 38, 0.95));
+            border-left: 5px solid #fca5a5;
+        }
+
+        .notification.warning {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.92), rgba(217, 119, 6, 0.95));
+            border-left: 5px solid #fcd34d;
+        }
+
+        .notification.info {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.92), rgba(37, 99, 235, 0.95));
+            border-left: 5px solid #93c5fd;
+        }
+
+        /* ========================================
+           ICON
+        ========================================== */
+        .notif-icon {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            font-size: var(--notif-icon-size);
+        }
+
+        /* ========================================
+           CONTENT
+        ========================================== */
+        .notif-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .notif-title {
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+            opacity: 0.9;
+        }
+
+        .notif-message {
+            font-weight: 400;
+            font-size: var(--notif-font-size);
+            opacity: 0.95;
+        }
+
+        /* ========================================
+           CLOSE BUTTON
+        ========================================== */
+        .notif-close {
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: #fff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease, transform 0.2s ease;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .notif-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .notif-close:active {
+            transform: scale(0.95);
+        }
+
+        /* ========================================
+           PROGRESS BAR
+        ========================================== */
+        .notif-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 0 0 var(--notif-radius) var(--notif-radius);
+            animation: shrink linear forwards;
+            will-change: width;
+        }
+
+        /* Pause progress on hover */
+        .notification:hover .notif-progress {
+            animation-play-state: paused;
+        }
+
+        /* ========================================
+           ANIMATIONS
+        ========================================== */
+        @keyframes slideIn {
+            from {
+                transform: translateX(120%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes shrink {
+            from { width: 100%; }
+            to   { width: 0%; }
+        }
+
+        /* ==========================================
+           RESPONSIVE — TABLET (max-width: 768px)
+        ============================================ */
+        @media (max-width: 768px) {
+            :root {
+                --notif-max-width: 100%;
+                --notif-top: 12px;
+                --notif-right: 12px;
+                --notif-padding: 14px 16px;
+                --notif-font-size: 14px;
+                --notif-icon-size: 20px;
+                --notif-radius: 10px;
+                --notif-gap: 8px;
+            }
+
+            #notification-container {
+                right: var(--notif-right);
+                left: var(--notif-right);
+                width: auto;
+                max-width: 100%;
+            }
+
+            .notif-icon {
+                width: 32px;
+                height: 32px;
+            }
+
+            .notif-close {
+                width: 26px;
+                height: 26px;
+                font-size: 14px;
+            }
+        }
+
+        /* ==========================================
+           RESPONSIVE — MOBILE (max-width: 480px)
+        ============================================ */
+        @media (max-width: 480px) {
+            :root {
+                --notif-top: 8px;
+                --notif-right: 8px;
+                --notif-padding: 12px 14px;
+                --notif-font-size: 13px;
+                --notif-icon-size: 18px;
+                --notif-radius: 8px;
+                --notif-gap: 6px;
+            }
+
+            #notification-container {
+                right: var(--notif-right);
+                left: var(--notif-right);
+            }
+
+            /* Slide from top on mobile */
+            @keyframes slideIn {
+                from {
+                    transform: translateY(-100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateY(0);
+                    opacity: 1;
+                }
+            }
+
+            .notification.hide {
+                opacity: 0;
+                transform: translateY(-100%);
+            }
+
+            .notif-icon {
+                width: 28px;
+                height: 28px;
+                font-size: 16px;
+            }
+
+            .notif-title {
+                font-size: 12px;
+            }
+
+            .notif-close {
+                width: 24px;
+                height: 24px;
+                font-size: 13px;
+            }
+        }
+
+        /* ==========================================
+           RESPONSIVE — LARGE SCREENS (min-width: 1440px)
+        ============================================ */
+        @media (min-width: 1440px) {
+            :root {
+                --notif-max-width: 480px;
+                --notif-top: 28px;
+                --notif-right: 28px;
+                --notif-font-size: 16px;
+                --notif-icon-size: 24px;
+            }
+
+            .notif-icon {
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        /* ==========================================
+           DARK MODE SUPPORT
+        ============================================ */
+        @media (prefers-color-scheme: dark) {
+            .notification.success {
+                background: linear-gradient(135deg, rgba(6, 95, 70, 0.95), rgba(4, 120, 87, 0.95));
+                border-left-color: #10b981;
+            }
+
+            .notification.error {
+                background: linear-gradient(135deg, rgba(153, 27, 27, 0.95), rgba(185, 28, 28, 0.95));
+                border-left-color: #ef4444;
+            }
+
+            .notification.warning {
+                background: linear-gradient(135deg, rgba(146, 64, 14, 0.95), rgba(180, 83, 9, 0.95));
+                border-left-color: #f59e0b;
+            }
+
+            .notification.info {
+                background: linear-gradient(135deg, rgba(30, 58, 138, 0.95), rgba(29, 78, 216, 0.95));
+                border-left-color: #3b82f6;
+            }
+
+            .notification {
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            }
+        }
+
+        /* ==========================================
+           ACCESSIBILITY — REDUCED MOTION
+        ============================================ */
+        @media (prefers-reduced-motion: reduce) {
+            .notification {
+                animation: none !important;
+                transition: none !important;
+            }
+
+            .notif-progress {
+                animation: none !important;
+                display: none;
+            }
+
+            .notification.hide {
+                display: none;
+            }
+        }
+
+        /* ==========================================
+           TOUCH DEVICE — SWIPE TO DISMISS
+        ============================================ */
+        @media (hover: none) and (pointer: coarse) {
+            .notification {
+                cursor: grab;
+                user-select: none;
+                -webkit-user-select: none;
+            }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    {% block content %}{% endblock %}
+
+    <!-- ========== NOTIFICATION CONTAINER ========== -->
+    <div id="notification-container" role="alert" aria-live="polite"></div>
+
+    <!-- ========== HIDDEN HTMX RESPONSE TARGET ========== -->
+    <div id="appointment-response" style="display:none;"  ></div>
+
+    <script>
+        // ==========================================
+        // REUSABLE NOTIFICATION FUNCTION
+        // ==========================================
+        function showNotification(message, type = 'success', duration = 4000,closemodel) {
+            const container = document.getElementById('notification-container');
+            closeModal(closemodel);
+            const icons = {
+                success: '✓',
+                error: '✕',
+                warning: '⚠',
+                info: 'ℹ'
+            };
+
+            const titles = {
+                success: 'Success',
+                error: 'Error',
+                warning: 'Warning',
+                info: 'Info'
+            };
+
+            const id = 'notif-' + Date.now() + Math.random().toString(36).substr(2, 5);
+
+            const notif = document.createElement('div');
+            notif.className = `notification ${type}`;
+            notif.id = id;
+            notif.setAttribute('role', 'alert');
+            notif.setAttribute('aria-live', 'assertive');
+
+            notif.innerHTML = `
+                <span class="notif-icon" aria-hidden="true">${icons[type] || icons.info}</span>
+                <div class="notif-content">
+                    <div class="notif-title">${titles[type] || 'Notice'}</div>
+                    <div class="notif-message">${message}</div>
+                </div>
+                <button class="notif-close"
+                        aria-label="Close notification"
+                        onclick="dismissNotification('${id}')">&times;</button>
+                <div class="notif-progress" style="animation-duration: ${duration}ms;"></div>
+            `;
+
+            container.appendChild(notif);
+
+            // === Limit max visible notifications ===
+            const allNotifs = container.querySelectorAll('.notification');
+            const maxVisible = window.innerWidth <= 480 ? 3 : 5;
+            if (allNotifs.length > maxVisible) {
+                dismissNotification(allNotifs[0].id);
+            }
+
+            // === Auto dismiss ===
+            let timeout = setTimeout(() => {
+                dismissNotification(id);
+            }, duration);
+
+            // === Pause on hover ===
+            notif.addEventListener('mouseenter', () => clearTimeout(timeout));
+            notif.addEventListener('mouseleave', () => {
+                timeout = setTimeout(() => dismissNotification(id), 1500);
+            });
+
+            // === Swipe to dismiss (touch devices) ===
+            setupSwipeToDismiss(notif, id);
+        }
+
+        // ==========================================
+        // DISMISS NOTIFICATION
+        // ==========================================
+        function dismissNotification(id) {
+            const notif = document.getElementById(id);
+            if (!notif) return;
+
+            notif.classList.add('hide');
+            setTimeout(() => {
+                if (notif.parentNode) notif.remove();
+            }, 350);
+        }
+
+        // ==========================================
+        // SWIPE TO DISMISS (MOBILE TOUCH)
+        // ==========================================
+        function setupSwipeToDismiss(el, id) {
+            let startX = 0;
+            let startY = 0;
+            let currentX = 0;
+            let isSwiping = false;
+
+            el.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+                startY = e.touches[0].clientY;
+                isSwiping = true;
+                el.style.transition = 'none';
+            }, { passive: true });
+
+            el.addEventListener('touchmove', (e) => {
+                if (!isSwiping) return;
+
+                currentX = e.touches[0].clientX - startX;
+                const currentY = e.touches[0].clientY - startY;
+
+                // Only horizontal swipe
+                if (Math.abs(currentX) > Math.abs(currentY)) {
+                    // Only allow right swipe
+                    if (currentX > 0) {
+                        el.style.transform = `translateX(${currentX}px)`;
+                        el.style.opacity = Math.max(0, 1 - currentX / 200);
+                    }
+                }
+            }, { passive: true });
+
+            el.addEventListener('touchend', () => {
+                isSwiping = false;
+                el.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+
+                if (currentX > 100) {
+                    // Swiped far enough → dismiss
+                    dismissNotification(id);
+                } else {
+                    // Snap back
+                    el.style.transform = 'translateX(0)';
+                    el.style.opacity = '1';
+                }
+
+                currentX = 0;
+            }, { passive: true });
+        }
+
+        // ==========================================
+        // HTMX RESPONSE LISTENER (JSON AUTO-PARSE)
+        // ==========================================
+        document.body.addEventListener('htmx:afterSwap', function (event) {
+            if (event.detail.target.id === 'appointment-response') {
+                const responseDiv = event.detail.target;
+                const data = responseDiv.innerText.trim();
+
+                try {
+                    const json = JSON.parse(data);
+                    showNotification(
+                        json.message || 'Action completed!',
+                        json.status || 'success',
+                        json.duration || 4000,
+                        json.closemodel 
+                    );
+                } catch (e) {
+                    if (data) showNotification(data, 'success');
+                }
+
+                responseDiv.innerHTML = '';
+            }
+        });
+
+        // ==========================================
+        // HX-TRIGGER HEADER LISTENER
+        // ==========================================
+        document.body.addEventListener('showNotification', function (event) {
+            const d = event.detail;
+            showNotification(
+                d.message || 'Done!',
+                d.type || 'success',
+                d.duration || 4000
+            );
+        });
+        
+    </script>
+
+   
